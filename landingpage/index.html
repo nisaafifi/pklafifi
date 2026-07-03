@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pizza Hut Indonesia</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- CUSTOMER LOGIN -->
+<div class="screen" id="screenCustomerLogin">
+  <div class="cust-login-overlay">
+    <div class="cust-login-box">
+      <div class="cust-login-hero">
+        <div class="cust-login-pizza">&#127829;</div>
+        <h1>Pizza Hut</h1>
+        <p>Rasakan Kelezatan Pizza Favorit Anda!</p>
+      </div>
+      <div class="cust-login-form">
+        <!-- LOGIN MODE -->
+        <div id="custLoginForm">
+          <h3>Masuk &amp; Pesan Sekarang</h3>
+          <label>Nomor HP</label>
+          <input type="tel" id="custLoginPhone" placeholder="08xxxxxxxxxx">
+          <label>Password</label>
+          <input type="password" id="custLoginPass" placeholder="Masukkan password">
+          <p class="login-error" id="custLoginError" style="display:none;">Nomor HP atau password salah!</p>
+          <button class="btn-cust-login" onclick="customerLogin()">Masuk &#8594;</button>
+          <p class="cust-switch">Belum punya akun? <a href="#" onclick="toggleCustForm('register')">Daftar sekarang</a></p>
+        </div>
+        <!-- REGISTER MODE -->
+        <div id="custRegisterForm" style="display:none;">
+          <h3>Daftar Akun Baru</h3>
+          <label>Nama Lengkap</label>
+          <input type="text" id="custRegName" placeholder="Masukkan nama lengkap">
+          <label>Nomor HP</label>
+          <input type="tel" id="custRegPhone" placeholder="08xxxxxxxxxx">
+          <label>Buat Password</label>
+          <input type="password" id="custRegPass" placeholder="Minimal 6 karakter">
+          <p class="login-error" id="custRegError" style="display:none;"></p>
+          <button class="btn-cust-login" onclick="customerRegister()">Daftar &#8594;</button>
+          <p class="cust-switch">Sudah punya akun? <a href="#" onclick="toggleCustForm('login')">Masuk di sini</a></p>
+        </div>
+      </div>
+      <div class="cust-login-footer">
+        <a href="#" onclick="showScreen('screenAdminLogin')" style="color:var(--gray-400);font-size:.8rem;">Admin Panel</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ADMIN LOGIN -->
+<div class="screen" id="screenAdminLogin" style="display:none;">
+  <div class="admin-login-overlay">
+    <div class="admin-login-container">
+      <div class="admin-login-left">
+        <div class="admin-login-brand">
+          <svg viewBox="0 0 24 24" fill="currentColor" width="36" height="36"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 17.93c-3.95-.49-7-3.85-7-7.93 0-.62.08-1.21.21-1.79L9 15v1c0 1.1.9 2 2 2v1.93zm6.9-2.54c-.26-.81-1-1.39-1.9-1.39h-1v-3c0-.55-.45-1-1-1H8v-2h2c.55 0 1-.45 1-1V7h2c1.1 0 2-.9 2-2v-.41c2.93 1.19 5 4.06 5 7.41 0 2.08-.8 3.97-2.1 5.39z"/></svg>
+          <span>Pizza Hut</span>
+        </div>
+        <h2>Admin<br>Dashboard</h2>
+        <p>Kelola menu, pantau pesanan, dan kelola operasional Pizza Hut dari satu dashboard.</p>
+        <div class="admin-login-features">
+          <div class="admin-feature"><span>&#128202;</span> Dashboard &amp; Statistik</div>
+          <div class="admin-feature"><span>&#127829;</span> Kelola Menu</div>
+          <div class="admin-feature"><span>&#128230;</span> Pesanan Masuk</div>
+        </div>
+      </div>
+      <div class="admin-login-right">
+        <div class="admin-login-form-card">
+          <h3>Masuk Dashboard</h3>
+          <p class="admin-form-sub">Gunakan akun admin untuk mengakses dashboard</p>
+          <div class="admin-form">
+            <label>Email</label>
+            <input type="email" id="adminLoginEmail" placeholder="admin@pizzahut.co.id">
+            <label>Password</label>
+            <input type="password" id="adminLoginPass" placeholder="Masukkan password">
+            <p class="login-error" id="adminLoginError" style="display:none;">Email atau password salah!</p>
+            <button class="btn-admin-login" onclick="adminLogin()">Masuk Dashboard &#8594;</button>
+          </div>
+          <div class="admin-login-footer">
+            <a href="#" onclick="showScreen('screenCustomerLogin')">&#8592; Kembali ke Toko</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- CUSTOMER VIEW -->
+<div class="screen" id="screenCustomer" style="display:none;">
+  <nav class="navbar">
+    <div class="container">
+      <a href="#" class="navbar-logo">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 17.93c-3.95-.49-7-3.85-7-7.93 0-.62.08-1.21.21-1.79L9 15v1c0 1.1.9 2 2 2v1.93zm6.9-2.54c-.26-.81-1-1.39-1.9-1.39h-1v-3c0-.55-.45-1-1-1H8v-2h2c.55 0 1-.45 1-1V7h2c1.1 0 2-.9 2-2v-.41c2.93 1.19 5 4.06 5 7.41 0 2.08-.8 3.97-2.1 5.39z"/></svg>
+        Pizza Hut
+      </a>
+      <div class="navbar-links">
+        <a href="#" onclick="scrollTo2('home')">Home</a>
+        <a href="#" onclick="scrollTo2('menu')">Menu</a>
+        <a href="#" onclick="scrollTo2('promo')">Promo</a>
+        <a href="#" onclick="scrollTo2('lacak')">Lacak Pesanan</a>
+        <a href="#" class="navbar-cart" onclick="openCart()">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+          <span class="cart-badge" id="cartCount">0</span>
+        </a>
+      </div>
+      <div class="navbar-user">
+        <span class="user-name" id="navUserName"></span>
+        <button class="btn-logout-sm" onclick="customerLogout()">Logout</button>
+      </div>
+      <button class="hamburger" onclick="toggleMobile()">&#9776;</button>
+    </div>
+    <div class="mobile-menu" id="mobileMenu">
+      <a href="#" onclick="scrollTo2('home');toggleMobile()">Home</a>
+      <a href="#" onclick="scrollTo2('menu');toggleMobile()">Menu</a>
+      <a href="#" onclick="scrollTo2('promo');toggleMobile()">Promo</a>
+      <a href="#" onclick="scrollTo2('lacak');toggleMobile()">Lacak Pesanan</a>
+      <a href="#" onclick="openCart();toggleMobile()">Keranjang</a>
+    </div>
+  </nav>
+
+  <section class="hero" id="home">
+    <div class="hero-circle-1"></div><div class="hero-circle-2"></div>
+    <div class="container">
+      <div class="hero-grid">
+        <div>
+          <div class="hero-badge">Free Delivery untuk Pesanan Pertama!</div>
+          <h1>Pizza Favorit,<br>Langsung ke<br><span>Pintu Rumahmu</span></h1>
+          <p>Nikmati pizza premium dengan topping melimpah, diantar hangat dalam 30 menit.</p>
+          <div class="hero-buttons">
+            <a href="#" class="btn-primary" onclick="scrollTo2('menu')">Pesan Sekarang &#8594;</a>
+            <a href="#" class="btn-secondary" onclick="scrollTo2('menu')">Lihat Menu</a>
+          </div>
+        </div>
+        <div class="hero-image">&#127829;</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="info-bar">
+    <div class="container">
+      <div class="info-grid">
+        <div class="info-item"><div class="info-icon">&#128666;</div><div><h4>Delivery Cepat</h4><p>Garansi 30 menit sampai</p></div></div>
+        <div class="info-item"><div class="info-icon">&#128336;</div><div><h4>Buka Setiap Hari</h4><p>10:00 - 22:00 WIB</p></div></div>
+        <div class="info-item"><div class="info-icon">&#128205;</div><div><h4>500+ Outlet</h4><p>Selalu ada di dekatmu</p></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="promo" style="background:var(--gray-50);">
+    <div class="container">
+      <div class="section-header"><div><h2>Promo Spesial</h2><p>Deals yang bikin kenyang, harga bikin senang</p></div></div>
+      <div class="promo-grid">
+        <div class="promo-card"><div class="promo-card-banner"><span>Buy 1 Get 1</span></div><div class="promo-card-body"><p>Beli 1 Large Pizza gratis 1 Medium Pizza setiap Selasa!</p><div class="promo-code">Kode: B1G1PIZZA</div></div></div>
+        <div class="promo-card"><div class="promo-card-banner"><span>Paket Keluarga</span></div><div class="promo-card-body"><p>2 Large Pizza + 4 Minuman + 2 Sides cuma Rp 199.000</p></div></div>
+        <div class="promo-card"><div class="promo-card-banner"><span>Lunch Deal</span></div><div class="promo-card-body"><p>Personal Pizza + Drink mulai Rp 39.000 jam 11:00-14:00</p><div class="promo-code">Kode: LUNCH39</div></div></div>
+        <div class="promo-card"><div class="promo-card-banner"><span>Night 30% Off</span></div><div class="promo-card-body"><p>Diskon 30% semua menu setelah jam 21:00</p><div class="promo-code">Kode: NIGHT30</div></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" style="background:var(--gray-50);">
+    <div class="container">
+      <div class="section-header"><div><h2>Kategori Menu</h2><p>Temukan menu sesuai seleramu</p></div></div>
+      <div class="categories-grid">
+        <div class="category-card active" onclick="filterCat('all',this)"><div class="icon">&#127860;</div><div class="name">Semua</div></div>
+        <div class="category-card" onclick="filterCat('pizza',this)"><div class="icon">&#127829;</div><div class="name">Pizza</div></div>
+        <div class="category-card" onclick="filterCat('pasta',this)"><div class="icon">&#127837;</div><div class="name">Pasta</div></div>
+        <div class="category-card" onclick="filterCat('chicken',this)"><div class="icon">&#127831;</div><div class="name">Chicken</div></div>
+        <div class="category-card" onclick="filterCat('snack',this)"><div class="icon">&#129476;</div><div class="name">Snack</div></div>
+        <div class="category-card" onclick="filterCat('drinks',this)"><div class="icon">&#129380;</div><div class="name">Drinks</div></div>
+        <div class="category-card" onclick="filterCat('dessert',this)"><div class="icon">&#127856;</div><div class="name">Dessert</div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="menu">
+    <div class="container">
+      <div class="section-header"><div><h2>Menu Kami</h2><p>Pilih menu favoritmu dan pesan langsung</p></div></div>
+      <div class="products-grid" id="productsGrid"></div>
+    </div>
+  </section>
+
+  <section class="section" id="lacak" style="background:var(--gray-50);">
+    <div class="container" style="max-width:600px;text-align:center;">
+      <h2 style="font-size:2rem;font-weight:800;margin-bottom:8px;">Lacak Pesananmu</h2>
+      <p style="color:var(--gray-500);margin-bottom:32px;">Masukkan Order ID dan Nomor HP</p>
+      <div class="track-box">
+        <div style="margin-bottom:16px;text-align:left;">
+          <label class="form-label">Order ID</label>
+          <input type="text" id="trackOrderId" placeholder="Contoh: PH-ABC123" class="track-input">
+        </div>
+        <div style="margin-bottom:24px;text-align:left;">
+          <label class="form-label">Nomor HP</label>
+          <input type="tel" id="trackPhone" placeholder="08xxxxxxxxxx" class="track-input">
+        </div>
+        <button onclick="trackOrder()" class="btn-track">Lacak Pesanan</button>
+        <div id="trackResult" style="margin-top:24px;"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="cta">
+    <div class="container">
+      <h2>Lapar? Pesan Sekarang!</h2>
+      <p>Pizza hangat dengan topping melimpah menunggumu.</p>
+      <div class="cta-buttons">
+        <a href="#" class="btn-primary" onclick="scrollTo2('menu')">Pesan Sekarang</a>
+        <a href="#" class="btn-secondary" onclick="scrollTo2('lacak')">Lacak Pesanan</a>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <div class="logo"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2z"/></svg> Pizza Hut</div>
+          <p>More Than Pizza. Pizza premium di 500+ outlet seluruh Indonesia.</p>
+        </div>
+        <div><h4>Menu</h4><ul><li><a href="#" onclick="filterCat('pizza')">Pizza</a></li><li><a href="#" onclick="filterCat('pasta')">Pasta</a></li><li><a href="#" onclick="filterCat('chicken')">Chicken</a></li></ul></div>
+        <div><h4>Info</h4><ul><li><a href="#" onclick="scrollTo2('promo')">Promo</a></li><li><a href="#" onclick="scrollTo2('lacak')">Lacak</a></li></ul></div>
+        <div><h4>Kontak</h4><ul class="footer-contact"><li><span class="icon">&#128222;</span> 1-500-688</li><li><span class="icon">&#128231;</span> hello@pizzahut.co.id</li></ul></div>
+      </div>
+      <div class="footer-bottom"><p>&copy; 2026 Pizza Hut Indonesia</p><div class="footer-bottom-links"><a href="#">Privacy</a><a href="#">Terms</a><a href="#" onclick="showScreen('screenAdminLogin')" style="color:var(--gray-600);">Admin</a></div></div>
+    </div>
+  </footer>
+</div>
+
+<!-- CART SIDEBAR -->
+<div class="cart-overlay" id="cartOverlay" onclick="closeCart()">
+  <div class="cart-sidebar" onclick="event.stopPropagation()">
+    <div class="cart-header"><h3>Keranjang</h3><button onclick="closeCart()">&times;</button></div>
+    <div class="cart-items" id="cartItems"></div>
+    <div class="cart-footer" id="cartFooter"></div>
+  </div>
+</div>
+
+<!-- CHECKOUT MODAL -->
+<div class="modal-overlay" id="checkoutModal">
+  <div class="modal-box">
+    <div class="modal-header"><h3>Checkout</h3><button onclick="closeCheckout()">&times;</button></div>
+    <div class="modal-body" id="checkoutBody"></div>
+  </div>
+</div>
+
+<!-- PAYMENT MODAL -->
+<div class="modal-overlay" id="paymentModal">
+  <div class="modal-box"><div id="paymentDetails"></div></div>
+</div>
+
+<!-- ADMIN DASHBOARD -->
+<div class="screen" id="screenAdmin" style="display:none;">
+  <div class="admin-layout">
+    <aside class="admin-sidebar">
+      <div class="admin-sidebar-logo">
+        <svg viewBox="0 0 24 24" fill="currentColor" width="28" height="28"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2z"/></svg>
+        <span>Pizza Hut</span>
+      </div>
+      <div class="admin-nav-item active" data-page="dashboard" onclick="adminNav('dashboard',this)">&#128202; Dashboard</div>
+      <div class="admin-nav-item" data-page="products" onclick="adminNav('products',this)">&#127829; Kelola Menu</div>
+      <div class="admin-nav-item" data-page="orders" onclick="adminNav('orders',this)">&#128230; Pesanan Masuk</div>
+      <div class="admin-sidebar-bottom">
+        <a href="#" class="admin-back-store" onclick="adminBackToStore()">&#8592; Kembali ke Toko</a>
+        <button class="admin-logout-btn" onclick="adminLogout()">&#128682; Logout</button>
+      </div>
+    </aside>
+    <main class="admin-main">
+      <header class="admin-topbar">
+        <h2 id="adminPageTitle">Dashboard</h2>
+        <div class="admin-topbar-user"><span>Admin</span></div>
+      </header>
+      <div class="admin-content" id="adminContent"></div>
+    </main>
+  </div>
+</div>
+
+<!-- ADMIN PRODUCT MODAL -->
+<div class="modal-overlay" id="adminProductModal">
+  <div class="modal-box">
+    <div class="modal-header"><h3 id="adminProductModalTitle">Tambah Menu</h3><button onclick="closeAdminProductModal()">&times;</button></div>
+    <div class="modal-body">
+      <input type="hidden" id="apmId">
+      <label class="form-label">Nama Produk</label>
+      <input type="text" id="apmName" class="track-input" placeholder="Nama produk">
+      <label class="form-label" style="margin-top:12px;">Kategori</label>
+      <select id="apmCategory" class="track-input"><option value="pizza">Pizza</option><option value="pasta">Pasta</option><option value="chicken">Chicken</option><option value="snack">Snack</option><option value="drinks">Drinks</option><option value="dessert">Dessert</option></select>
+      <label class="form-label" style="margin-top:12px;">Harga (Rp)</label>
+      <input type="number" id="apmPrice" class="track-input" placeholder="50000">
+      <label class="form-label" style="margin-top:12px;">Emoji</label>
+      <input type="text" id="apmEmoji" class="track-input" placeholder="&#127829;">
+      <button class="btn-admin-login" style="margin-top:20px;width:100%;" onclick="saveAdminProduct()">Simpan</button>
+    </div>
+  </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
